@@ -5,12 +5,8 @@ The application is designed to help store managers efficiently track and manage 
 I am interested in this project because I want to start my own business one day in the future, and I can apply computer knowledge to it. Developing this application will enhance my programming skills and prepare me for designing similar features for online stores.
 
 ## User Stories
+- As a user, I want to be able to **add** new items to the inventory, including the item name, price, and quantity.
+- As a user, I want to be able to **view** the list of available items in the inventory, including their names, prices, and quantities.
+- As a user, I want to be able to **remove** items from the inventory. 
+- As a user, I want to be able to **make changes** to items in the inventory, including changes to their names, prices, and quantities. 
 
-
-
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
-
-An example of text with **bold** and *italic* fonts.  
