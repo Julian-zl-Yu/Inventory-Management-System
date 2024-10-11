@@ -13,22 +13,27 @@ public class Inventory {
     }
 
     //MODIFIES: this
-    //EFFECTS: adds an item object with unique name to the list of items in the current inventory. Does nothing if the list of items already
-    // contain an item with same name as the name of the given item.    
-    public void addItemToList(Item item){
+    //EFFECTS: adds an item object with unique name to the list of items in the current inventory and then returns the item. 
+    // Returns null if the list of items contains an item with same name as the name of the given item.    
+    public Item addItemToList(Item item){
         //stub
+        return new Item("", 1, 1);
     }
 
+    //REQUIRES: the item to be removed must be within the list of items
     //MODIFIES: this
-    //EFFECTS: removes an item with same name as the given name from the current list of items. Does nothing if such item is not found. 
-    public void removeItemFromList(String name){
+    //EFFECTS: removes an item from the current list of items and then returns the item removed. 
+    // Returns null if no such item is found. 
+    public Item removeItemFromList(Item item){
         //stub
+        return new Item("", 1, 1);
+
     }
 
     //EFFECTS: returns an item with same name as the given name from the current list of items. Returns null if no such item found.
     public Item searchItemFromList(String name){
         //stub
-        return new Item("", 0, 0);
+        return new Item("", 1, 1);
     }
 
 
@@ -37,6 +42,14 @@ public class Inventory {
         //stub
         return this.itemList;
     } 
+
+    public int getSize(){
+        return this.itemList.size();
+    }
+
+    public Item getItem(int index){
+        return this.itemList.get(index);
+    }
 
     
 
