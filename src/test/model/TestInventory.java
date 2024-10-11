@@ -67,6 +67,25 @@ public class TestInventory {
         assertEquals(testItem3, testInventory.getItem(1));
     }
 
+    @Test 
+    void testGetIndex(){
+        assertEquals(-1, this.testInventory.getIndex(testItem1));
+
+        Item testItem3 = new Item("Pen", 1, 1);
+
+        testInventory.addItemToList(testItem1);
+        testInventory.addItemToList(testItem2);
+        testInventory.addItemToList(testItem3);
+
+        assertEquals(0, this.testInventory.getIndex(testItem1));
+        assertEquals(1, this.testInventory.getIndex(testItem2));
+        assertEquals(2, this.testInventory.getIndex(testItem3));
+    }
+
+
+
+
+
     @Test
     void testSearchItemFromList() {
         testInventory.addItemToList(testItem1);
