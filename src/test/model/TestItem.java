@@ -16,14 +16,14 @@ public class TestItem {
     @Test
     void testConstructor() {
         assertEquals("Box", testItem.getName());
-        assertEquals(10, testItem.getPrice());
+        assertEquals(10, testItem.getPrice(), 0.001);
         assertEquals(2, testItem.getQuantity());
     }
 
     @Test
     void testGetters(){
         assertEquals("Box", testItem.getName());
-        assertEquals(10, testItem.getPrice());
+        assertEquals(10, testItem.getPrice(), 0.001);
         assertEquals(2, testItem.getQuantity());
     }
 
@@ -34,7 +34,7 @@ public class TestItem {
         testItem.setQuantity(5);
 
         assertEquals("Glasses", testItem.getName());
-        assertEquals(20, testItem.getPrice());
+        assertEquals(20, testItem.getPrice(), 0.001);
         assertEquals(5, testItem.getQuantity());
     }
 
