@@ -9,7 +9,7 @@ public class Item {
     //REQUIRES: price and quantity must be greater than zero 
     //EFFECTS: constructs an item object with given name, price and quantity 
     public Item(String name, int price, int quantity){
-        
+        //stub
     }
 
     public String getName(){
