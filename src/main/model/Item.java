@@ -3,12 +3,12 @@ package model;
 // A class representing an item in the inventory with a name(string), price (int) and quantity 
 public class Item {
     private String name;
-    private int price;
+    private double price;
     private int quantity;
 
-    //REQUIRES: price and quantity must be greater than zero 
+    //REQUIRES: price must be greater than zero. quantity must be non-negative integer 
     //EFFECTS: constructs an item object with given name, price and quantity 
-    public Item(String name, int price, int quantity){
+    public Item(String name, double price, int quantity){
         this.setName(name);
         this.setPrice(price);
         this.setQuantity(quantity);
@@ -22,11 +22,11 @@ public class Item {
         this.name = name;
     }
 
-    public int getPrice(){
+    public double getPrice(){
         return this.price;
     }
 
-    public void setPrice(int price){
+    public void setPrice(double price){
         this.price = price;
     }
 

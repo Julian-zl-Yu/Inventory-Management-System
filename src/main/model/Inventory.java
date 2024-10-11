@@ -5,11 +5,13 @@ import java.util.ArrayList;
 //A class that contains an arraylist representing a collection of items and methods to view and manage the items in the inventory  
 public class Inventory {
     private ArrayList<Item> itemList;
+    private int sizeOfList;
 
 
     //EFFECTS: constructs an inventory object with its itemList (a list of items) initialized to an empty arraylist.    
     public Inventory(){
         this.itemList = new ArrayList<Item>();
+        sizeOfList = 0;
     }
 
     //MODIFIES: this
@@ -23,6 +25,7 @@ public class Inventory {
         } 
 
         this.itemList.add(item);
+        this.sizeOfList++;
         return item;
     }
 
@@ -38,6 +41,7 @@ public class Inventory {
         }
 
         this.itemList.remove(itemToRemove);
+        this.sizeOfList--;
         return item;
     }
 
@@ -53,13 +57,28 @@ public class Inventory {
     }
 
 
+    //EFFECTS: returns the index of given item if it is in the list of items. Returns -1 if no item is found.  
+    public int getIndex(Item item){
+        int index = 0;
+
+        for (int i = 0; i < this.sizeOfList; i++){
+            if (this.itemList.get(i).equals(item)){
+                index = i;
+                return index;
+            }
+        }
+
+        return -1;
+    }
+
+
     //EFFECTS: return itemList contaning current list of items 
     public ArrayList<Item> getItemList(){
         return this.itemList;
     } 
 
     public int getSize(){
-        return this.itemList.size();
+        return this.sizeOfList;
     }
 
     public Item getItem(int index){
