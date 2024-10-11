@@ -17,6 +17,7 @@ public class InventoryManager {
         System.out.println("Hello! Welcome to your Inventory Manager! What would you like to do today?");
         inventory = new Inventory();
         keepRunning = true;
+        input = new Scanner(System.in);
         runManager();
     }
 
@@ -39,7 +40,8 @@ public class InventoryManager {
         System.out.println("d) Make changes to an item in the inventory");
         System.out.println("e) Quit the application");
 
-        char option = input.nextLine().charAt(0);
+        String inputLine = this.input.nextLine(); 
+        char option = inputLine.charAt(0);
         
         processCommand(option);
     }
@@ -124,7 +126,7 @@ public class InventoryManager {
     // Reports an error message if no such item is found.  
     public void changeItem(){
         System.out.println("Please enter the name of the item to change");
-        String nameToChange = input.next();
+        String nameToChange = input.nextLine();
 
         Item itemToChange = this.inventory.searchItemFromList(nameToChange);
         if (itemToChange == null){
@@ -137,9 +139,11 @@ public class InventoryManager {
         + "   Quantity: " + itemToChange.getQuantity() );
         
         Item newItemToReplace = this.enterItemProperties();
-        this.inventory.removeItemFromList(itemToChange);
-        this.inventory.getItemList().add(indexOfItem, newItemToReplace);
+
+        this.inventory.getItemList().set(indexOfItem, newItemToReplace);
         System.out.println("The item has been modified successfully!");
+       
+
         }
     }
 
