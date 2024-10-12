@@ -21,14 +21,14 @@ public class TestItem {
     }
 
     @Test
-    void testGetters(){
+    void testGetters() {
         assertEquals("Box", testItem.getName());
         assertEquals(10, testItem.getPrice(), 0.001);
         assertEquals(2, testItem.getQuantity());
     }
 
     @Test
-    void testSetters(){
+    void testSetters() {
         testItem.setName("Glasses");
         testItem.setPrice(20);
         testItem.setQuantity(5);

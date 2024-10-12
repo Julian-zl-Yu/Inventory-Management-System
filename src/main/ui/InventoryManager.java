@@ -5,15 +5,15 @@ import java.util.Scanner;
 import model.Inventory;
 import model.Item;
 
-//An inventory management application that allows the user to view all items in the current invetory and to add, remove and change 
-//a specific item.  
+//An inventory management application that allows the user to view all items in the current invetory and to 
+//add, remove and change a specific item.  
 public class InventoryManager {
     private Scanner input;
     private boolean keepRunning;
     private Inventory inventory;
 
     //EFFECTS: runs the inventory management application
-    public InventoryManager(){
+    public InventoryManager() {
         System.out.println("Hello! Welcome to your Inventory Manager! What would you like to do today?");
         inventory = new Inventory();
         keepRunning = true;
@@ -23,16 +23,16 @@ public class InventoryManager {
 
     //MODIFIES: this
     //EFFECTS: processes user input
-    public void runManager(){
+    public void runManager() {
 
-        while(keepRunning){
+        while (keepRunning) {
             displayMenu();
         }
     }
 
 
     //EFFECTS: display the menu with five options to the user
-    public void displayMenu(){
+    public void displayMenu() {
         System.out.println("Please select an option (enter a single letter): ");
         System.out.println("a) View all items in the current inventory");
         System.out.println("b) Add a new item to the inventory");
@@ -48,7 +48,7 @@ public class InventoryManager {
 
     //MODIFIES: this
     //EFFECTS: processes user commands to execute a specific method 
-    public void processCommand(char option){
+    public void processCommand(char option) {
         switch (option) {
             case 'a':
                 this.viewInventory();
@@ -79,14 +79,13 @@ public class InventoryManager {
     //MODIFIES: this, Inventory 
     //EFFECTS: adds an item to the inventory. 
     // Reports an error message if the inventory contains an item with the same name as the name of the given item. 
-    public void addItemToInventory(){
+    public void addItemToInventory() {
         Item itemToAdd = this.enterItemProperties();
 
         Item checkIfAdded = this.inventory.addItemToList(itemToAdd);
-        if (checkIfAdded == null){
+        if (checkIfAdded == null) {
             System.out.println("Item with same name found in the inventory. Please change the name of the new item.");
-        }
-        else{
+        } else {
             System.out.println("New item has been added successfully!");
         }
     }
@@ -94,29 +93,27 @@ public class InventoryManager {
     //MODIFIES: this, Inventory 
     //EFFECTS: removes an item from the current inventory.
     // Reports an error message if the inventory does not contain the given item
-    public void removeItemFromInventory(){
+    public void removeItemFromInventory() {
         System.out.println("Please enter the name of the item to remove: ");
         String nameToRemove = input.nextLine();
 
         Item checkIfRemoved = this.inventory.removeItemFromList(new Item(nameToRemove, 1, 1));
-        if (checkIfRemoved == null){
+        if (checkIfRemoved == null) {
             System.out.println("No such item found in the inventory.");
-        }
-        else{
+        } else {
             System.out.println("Item has been removed successfully!");
         }
     }
 
     //EFFECTS: prints out the properties of each item within the current inventory in order. 
     // Reports a message if the inventory is empty  
-    public void viewInventory(){
-        if (inventory.getSize() == 0){
+    public void viewInventory() {
+        if (inventory.getSize() == 0) {
             System.out.println("The inventory is empty.");
-        }
-        else{
-            for (Item item: inventory.getItemList()){
-                System.out.println("Item: " + item.getName() + "   Price: " + item.getPrice() + 
-                "   Quantity: " + item.getQuantity() );
+        } else {
+            for (Item item: inventory.getItemList()) {
+                System.out.println("Item: " + item.getName() + "   Price: " + item.getPrice() 
+                        + "   Quantity: " + item.getQuantity());
             }
         }
     }
@@ -124,24 +121,23 @@ public class InventoryManager {
     //MODIFIES: this, Item, Inventory 
     //EFFECTS: allows user to edit the name, price and quantity of an item in the inventory. 
     // Reports an error message if no such item is found.  
-    public void changeItem(){
+    public void changeItem() {
         System.out.println("Please enter the name of the item to change");
         String nameToChange = input.nextLine();
 
         Item itemToChange = this.inventory.searchItemFromList(nameToChange);
-        if (itemToChange == null){
+        if (itemToChange == null) {
             System.out.println("No such item has been found.");
-        }
-        else{
-        int indexOfItem = this.inventory.getIndex(itemToChange);
-        System.out.println("This is the current item in inventory: ");
-        System.out.println("Item: " + itemToChange.getName() + "   Price: " + itemToChange.getPrice() 
-        + "   Quantity: " + itemToChange.getQuantity() );
+        } else {
+            int indexOfItem = this.inventory.getIndex(itemToChange);
+            System.out.println("This is the current item in inventory: ");
+            System.out.println("Item: " + itemToChange.getName() + "   Price: " + itemToChange.getPrice() 
+                    + "   Quantity: " + itemToChange.getQuantity());
         
-        Item newItemToReplace = this.enterItemProperties();
+            Item newItemToReplace = this.enterItemProperties();
 
-        this.inventory.getItemList().set(indexOfItem, newItemToReplace);
-        System.out.println("The item has been modified successfully!");
+            this.inventory.getItemList().set(indexOfItem, newItemToReplace);
+            System.out.println("The item has been modified successfully!");
        
 
         }
@@ -149,13 +145,13 @@ public class InventoryManager {
 
 
     //EFFECTS: allows user to enter the name, price and quantity of an item and then return the item
-    public Item enterItemProperties(){
+    public Item enterItemProperties() {
         System.out.println("Please enter item name: ");
         String nameToAdd = input.nextLine();
         System.out.println("Please enter item price (enter a number): ");
         double priceToAdd = input.nextDouble();
         input.nextLine();
-        while (priceToAdd <= 0 ){
+        while (priceToAdd <= 0) {
             System.out.println("Invalid price. Please try again: ");
             priceToAdd = input.nextDouble();
             input.nextLine();
@@ -163,7 +159,7 @@ public class InventoryManager {
         System.out.println("Please enter item quantity: ");
         int quantityToAdd = input.nextInt();
         input.nextLine();
-        while (quantityToAdd < 0 ){
+        while (quantityToAdd < 0) {
             System.out.println("Invalid quantity. Please try again: ");
             quantityToAdd = input.nextInt();
             input.nextLine();

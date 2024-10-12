@@ -8,33 +8,33 @@ public class Item {
 
     //REQUIRES: price must be greater than zero. quantity must be non-negative integer 
     //EFFECTS: constructs an item object with given name, price and quantity 
-    public Item(String name, double price, int quantity){
+    public Item(String name, double price, int quantity) {
         this.setName(name);
         this.setPrice(price);
         this.setQuantity(quantity);
     }
 
-    public String getName(){
+    public String getName() {
         return this.name;
     }
 
-    public void setName(String name){
+    public void setName(String name) {
         this.name = name;
     }
 
-    public double getPrice(){
+    public double getPrice() {
         return this.price;
     }
 
-    public void setPrice(double price){
+    public void setPrice(double price) {
         this.price = price;
     }
 
-    public int getQuantity(){
+    public int getQuantity() {
         return this.quantity;
     }
 
-    public void setQuantity(int quantity){
+    public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 

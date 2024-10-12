@@ -68,7 +68,7 @@ public class TestInventory {
     }
 
     @Test 
-    void testGetIndex(){
+    void testGetIndex() {
         assertEquals(-1, this.testInventory.getIndex(testItem1));
 
         Item testItem3 = new Item("Pen", 1, 1);
@@ -99,10 +99,10 @@ public class TestInventory {
     }
 
     @Test
-    void testGetters(){
+    void testGetters() {
         testInventory.addItemToList(testItem1);
         testInventory.addItemToList(testItem2);
-        ArrayList testList = new ArrayList<Item>();
+        ArrayList<Item> testList = new ArrayList<Item>();
         testList.add(testItem1);
         testList.add(testItem2);
 
