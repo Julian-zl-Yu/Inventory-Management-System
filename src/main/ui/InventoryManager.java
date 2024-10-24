@@ -6,7 +6,7 @@ import model.Inventory;
 import model.Item;
 
 //An inventory management application that allows the user to view all items in the current invetory and to 
-//add, remove and change a specific item.  
+//add, remove and change a specific item. The user will also be given the option to load inventory data from Json file.   
 public class InventoryManager {
     private Scanner input;
     private boolean keepRunning;
@@ -31,7 +31,7 @@ public class InventoryManager {
     }
 
 
-    //EFFECTS: display the menu with five options to the user
+    //EFFECTS: display the menu with six options to the user
     public void displayMenu() {
         System.out.println("Please select an option (enter a single letter): ");
         System.out.println("a) View all items in the current inventory");
@@ -167,5 +167,13 @@ public class InventoryManager {
 
         return new Item(nameToAdd, priceToAdd, quantityToAdd);
     }
+
+    //MODIFIES: this
+    //EFFECTS: loads inventory data from a Json file
+    public void loadInventory() {
+        //stub 
+    }
+
+    
 
 }
