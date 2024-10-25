@@ -1,9 +1,11 @@
 package ui;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import model.Inventory;
 import model.Item;
+import persistence.JsonReader;
 
 //An inventory management application that allows the user to view all items in the current invetory and to 
 //add, remove and change a specific item. The user will also be given the option to load inventory data from Json file.   
@@ -11,6 +13,9 @@ public class InventoryManager {
     private Scanner input;
     private boolean keepRunning;
     private Inventory inventory;
+    private static final String JSON_STORE = "./data/inventory.json"; 
+    private JsonReader jsonReader;
+
 
     //EFFECTS: runs the inventory management application
     public InventoryManager() {
@@ -18,6 +23,7 @@ public class InventoryManager {
         inventory = new Inventory();
         keepRunning = true;
         input = new Scanner(System.in);
+        jsonReader = new JsonReader(JSON_STORE);
         runManager();
     }
 
@@ -38,7 +44,8 @@ public class InventoryManager {
         System.out.println("b) Add a new item to the inventory");
         System.out.println("c) Remove an item from the inventory");
         System.out.println("d) Make changes to an item in the inventory");
-        System.out.println("e) Quit the application");
+        System.out.println("e) Load inventory from a file");
+        System.out.println("f) Quit the application");
 
         String inputLine = this.input.nextLine(); 
         char option = inputLine.charAt(0);
@@ -67,6 +74,10 @@ public class InventoryManager {
                 break; 
             
             case 'e':
+                this.loadInventory();
+                break;
+
+            case 'f':
                 this.keepRunning = false;
                 break;
                 
@@ -171,9 +182,14 @@ public class InventoryManager {
     //MODIFIES: this
     //EFFECTS: loads inventory data from a Json file
     public void loadInventory() {
-        //stub 
+        try {
+            inventory = jsonReader.read();
+            System.out.println("The inventory has been loaded successfully!");
+        } catch (IOException e) {
+            System.out.println("Unable to load inventory");
+        }
     }
 
-    
+
 
 }
