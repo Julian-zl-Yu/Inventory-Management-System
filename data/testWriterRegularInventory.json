@@ -1,12 +1,12 @@
 [
     {
-        "quantity": 5,
-        "price": 10.99,
-        "name": "Hammer"
+        "quantity": 100,
+        "price": 10,
+        "name": "Box"
     },
     {
-        "quantity": 10,
-        "price": 8.49,
-        "name": "Screwdriver"
+        "quantity": 50,
+        "price": 5,
+        "name": "Bottle"
     }
 ]

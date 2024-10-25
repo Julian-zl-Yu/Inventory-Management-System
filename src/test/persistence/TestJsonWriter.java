@@ -13,7 +13,7 @@ class TestJsonWriter {
     @Test
     void testWriterInvalidFile() {
         try {
-            JsonWriter writer = new JsonWriter("./data/Invalid.json");
+            JsonWriter writer = new JsonWriter("./data/invalid\\invalidfileName.json");
             writer.open();  
             fail("IOException occurred");  
         } catch (IOException e) {
@@ -38,8 +38,8 @@ class TestJsonWriter {
     
         try {
             Inventory inventory = new Inventory();
-            inventory.addItemToList(new Item("Hammer", 10.99, 5));
-            inventory.addItemToList(new Item("Screwdriver", 8.49, 10));
+            inventory.addItemToList(new Item("Box", 10, 100));
+            inventory.addItemToList(new Item("Bottle", 5, 50));
             JsonWriter writer = new JsonWriter("./data/testWriterRegularInventory.json");
             writer.open();
             writer.write(inventory);
