@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Box",
+        "price": 10,
+        "quantity": 100
+    },
+    {
+        "name": "Bottle",
+        "price": 5,
+        "quantity": 50
+    }
+]
