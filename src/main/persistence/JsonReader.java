@@ -17,27 +17,39 @@ public class JsonReader {
 
     // EFFECTS: constructs a reader to read from the file with the name of source
     public JsonReader(String source) {
-        //stub
+        this.source = source;
     }
 
     // EFFECTS: reads inventory from file and returns it;
     // throws IOException if an error occurs reading data from file
     public Inventory read() throws IOException {
-        //stub
-        return new Inventory();
+        StringBuilder content = new StringBuilder();
+
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> content.append(s));
+        }
+
+        JSONArray jsonArray = new JSONArray(content.toString());
+        return parseInventory(jsonArray);
     }
 
     // EFFECTS: parses inventory from JSON array and returns it
     private Inventory parseInventory(JSONArray jsonArray) {
-        //stub
-        return new Inventory();
+        Inventory inventory = new Inventory();
+        for (Object json : jsonArray) {
+            JSONObject jsonObject = (JSONObject) json;
+            addItem(inventory, jsonObject);
+        }
+        return inventory;
     }
 
-    // MODIFIES: Inventory
+    // MODIFIES: inventory
     // EFFECTS: parses item from JSON object and adds it to inventory
     private void addItem(Inventory inventory, JSONObject jsonObject) {
-        //stub 
+        String name = jsonObject.getString("name");
+        double price = jsonObject.getDouble("price");
+        int quantity = jsonObject.getInt("quantity");
+        Item item = new Item(name, price, quantity);
+        inventory.addItemToList(item);
     }
-
-
 }
