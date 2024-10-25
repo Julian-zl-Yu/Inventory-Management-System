@@ -1,0 +1,12 @@
+[
+    {
+        "quantity": 5,
+        "price": 10.99,
+        "name": "Hammer"
+    },
+    {
+        "quantity": 10,
+        "price": 8.49,
+        "name": "Screwdriver"
+    }
+]
