@@ -1,12 +1,22 @@
 [
     {
-        "name": "Box",
+        "quantity": 10,
         "price": 10,
-        "quantity": 100
+        "name": "Hammer"
     },
     {
-        "name": "Bottle",
+        "quantity": 50,
         "price": 5,
-        "quantity": 50
+        "name": "Box"
+    },
+    {
+        "quantity": 25,
+        "price": 8,
+        "name": "Pen"
+    },
+    {
+        "quantity": 70,
+        "price": 4.5,
+        "name": "Bag"
     }
 ]

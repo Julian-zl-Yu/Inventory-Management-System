@@ -6,6 +6,7 @@ import java.util.Scanner;
 import model.Inventory;
 import model.Item;
 import persistence.JsonReader;
+import persistence.JsonWriter;
 
 //An inventory management application that allows the user to view all items in the current invetory and to 
 //add, remove and change a specific item. The user will also be given the option to load inventory data from Json file,
@@ -16,14 +17,16 @@ public class InventoryManager {
     private Inventory inventory;
     private static final String JSON_STORE = "./data/inventory.json"; 
     private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     //EFFECTS: runs the inventory management application
-    public InventoryManager() {
+    public InventoryManager() throws IOException{
         System.out.println("Hello! Welcome to your Inventory Manager! What would you like to do today?");
         inventory = new Inventory();
         keepRunning = true;
         input = new Scanner(System.in);
         jsonReader = new JsonReader(JSON_STORE);
+        jsonWriter = new JsonWriter(JSON_STORE); 
         runManager();
     }
 
@@ -40,12 +43,13 @@ public class InventoryManager {
     //EFFECTS: display the menu with seven options to the user
     public void displayMenu() {
         System.out.println("Please select an option (enter a single letter): ");
-        System.out.println("a) View all items in the current inventory");
-        System.out.println("b) Add a new item to the inventory");
-        System.out.println("c) Remove an item from the inventory");
-        System.out.println("d) Make changes to an item in the inventory");
-        System.out.println("e) Load inventory from a file");
-        System.out.println("f) Quit the application");
+        System.out.println("v) View all items in the current inventory");
+        System.out.println("a) Add a new item to the inventory");
+        System.out.println("r) Remove an item from the inventory");
+        System.out.println("c) Make changes to an item in the inventory");
+        System.out.println("l) Load inventory from a file");
+        System.out.println("s) Save inventory to a file");
+        System.out.println("q) Quit the application");
 
         String inputLine = this.input.nextLine(); 
         char option = inputLine.charAt(0);
@@ -57,27 +61,31 @@ public class InventoryManager {
     //EFFECTS: processes user commands to execute a specific method 
     public void processCommand(char option) {
         switch (option) {
-            case 'a':
+            case 'v':
                 this.viewInventory();
                 break;
 
-            case 'b':
+            case 'a':
                 this.addItemToInventory();
                 break;    
             
-            case 'c':
+            case 'r':
                 this.removeItemFromInventory();
                 break;    
 
-            case 'd':
+            case 'c':
                 this.changeItem();
                 break; 
             
-            case 'e':
+            case 'l':
                 this.loadInventory();
                 break;
 
-            case 'f':
+            case 's':
+                this.saveInventory();
+                break;
+
+            case 'q':
                 this.keepRunning = false;
                 break;
                 
@@ -193,7 +201,14 @@ public class InventoryManager {
     // MODIFIES: this
     // EFFECTS: saves the current inventory to a Json file
     public void saveInventory() {
-       //stub
+        try {
+            jsonWriter.open();
+            jsonWriter.write(inventory);
+            jsonWriter.close();
+            System.out.println("The inventory has been saved successfully!");
+        } catch (IOException  e) {
+            System.out.println("Unable to save inventory");
+        }
     }
 
 
