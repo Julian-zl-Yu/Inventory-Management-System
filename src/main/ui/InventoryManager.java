@@ -8,14 +8,14 @@ import model.Item;
 import persistence.JsonReader;
 
 //An inventory management application that allows the user to view all items in the current invetory and to 
-//add, remove and change a specific item. The user will also be given the option to load inventory data from Json file.   
+//add, remove and change a specific item. The user will also be given the option to load inventory data from Json file,
+//and save current inventory to a Json file.
 public class InventoryManager {
     private Scanner input;
     private boolean keepRunning;
     private Inventory inventory;
     private static final String JSON_STORE = "./data/inventory.json"; 
     private JsonReader jsonReader;
-
 
     //EFFECTS: runs the inventory management application
     public InventoryManager() {
@@ -37,7 +37,7 @@ public class InventoryManager {
     }
 
 
-    //EFFECTS: display the menu with six options to the user
+    //EFFECTS: display the menu with seven options to the user
     public void displayMenu() {
         System.out.println("Please select an option (enter a single letter): ");
         System.out.println("a) View all items in the current inventory");
@@ -190,6 +190,11 @@ public class InventoryManager {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: saves the current inventory to a Json file
+    public void saveInventory() {
+       //stub
+    }
 
 
 }
