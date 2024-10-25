@@ -3,7 +3,6 @@ package persistence;
 import model.Inventory;
 import model.Item;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -15,12 +14,12 @@ class TestJsonReader {
     @Test
     void testFileNotExists() {
         JsonReader reader = new JsonReader("./data/invalidName.json");
-        
+
         try {
             Inventory inventory = reader.read();
             fail("IOException is not detected");
         } catch (IOException e) {
-            
+            // pass
         }
     }
 
@@ -45,7 +44,7 @@ class TestJsonReader {
             fail("Couldn't read from file");
         }
     }
-    
+
     void checkItem(String name, double price, int quantity, Item item) {
         assertEquals(name, item.getName());
         assertEquals(price, item.getPrice());

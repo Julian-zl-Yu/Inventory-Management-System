@@ -20,7 +20,7 @@ public class InventoryManager {
     private JsonWriter jsonWriter;
 
     //EFFECTS: runs the inventory management application
-    public InventoryManager() throws IOException{
+    public InventoryManager() throws IOException {
         System.out.println("Hello! Welcome to your Inventory Manager! What would you like to do today?");
         inventory = new Inventory();
         keepRunning = true;
@@ -61,36 +61,28 @@ public class InventoryManager {
     //EFFECTS: processes user commands to execute a specific method 
     public void processCommand(char option) {
         switch (option) {
-            case 'v':
-                this.viewInventory();
+            case 'v': this.viewInventory();
                 break;
 
-            case 'a':
-                this.addItemToInventory();
+            case 'a': this.addItemToInventory();
                 break;    
             
-            case 'r':
-                this.removeItemFromInventory();
+            case 'r': this.removeItemFromInventory();
                 break;    
 
-            case 'c':
-                this.changeItem();
+            case 'c': this.changeItem();
                 break; 
             
-            case 'l':
-                this.loadInventory();
+            case 'l': this.loadInventory();
                 break;
 
-            case 's':
-                this.saveInventory();
+            case 's': this.saveInventory();
                 break;
 
-            case 'q':
-                this.keepRunning = false;
+            case 'q': this.keepRunning = false;
                 break;
                 
-            default:
-                System.out.println("Invalid option. Please try again (enter a single letter): ");
+            default: System.out.println("Invalid option. Please try again (enter a single letter): ");
                 break;
         }
     }
