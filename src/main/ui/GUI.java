@@ -3,7 +3,6 @@ package ui;
 import model.Inventory;
 
 import javax.swing.*;
-import java.awt.*;
 
 //A class initializing the graphical user interface for the inventory manager application 
 public class GUI extends JFrame {
@@ -11,12 +10,19 @@ public class GUI extends JFrame {
     private Inventory inventory;
 
     public static void main(String[] args) {
-        //stub
+        new GUI();
     }
 
-    //MODIFIES: this
-    //EFFECTS: creates inventory and intializes the menu
+    // MODIFIES: this
+    // EFFECTS: creates inventory and intializes the menu
     public GUI() {
-        //stub
+        super("Inventory Manager");
+        inventory = new Inventory(); 
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(800, 600);
+
+        setContentPane(new MainMenuPanel(this, inventory));
+
+        setVisible(true);
     }
 }
