@@ -22,6 +22,7 @@ I am interested in this project because I want to start my own business one day 
 - You can reload the state of my application by clicking the "load" button on the inventory page 
 
 ## Phase 4: Task 2
+```plaintext
 Log events:
 Wed Nov 27 12:32:45 PST 2024
 Item added: A | Price: 2.23 | Quantity: 3
