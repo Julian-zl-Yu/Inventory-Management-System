@@ -14,7 +14,7 @@ public class GUI extends JFrame {
     }
 
     // MODIFIES: this
-    // EFFECTS: creates inventory and intializes the menu
+    // EFFECTS: creates inventory and intializes the menu. prints all log events when exits  
     public GUI() {
         super("Inventory Manager");
         inventory = new Inventory(); 
