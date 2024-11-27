@@ -20,3 +20,26 @@ I am interested in this project because I want to start my own business one day 
 - You can locate my visual component by finding all the images in the "images" folder 
 - You can save the state of my application by clicking the "save" button on the inventory page 
 - You can reload the state of my application by clicking the "load" button on the inventory page 
+
+## Phase 4: Task 2
+Log events:
+Wed Nov 27 12:32:45 PST 2024
+Item added: A | Price: 2.23 | Quantity: 3
+Wed Nov 27 12:32:53 PST 2024
+Item added: B | Price: 5.678 | Quantity: 23
+Wed Nov 27 12:33:00 PST 2024
+Item added: C | Price: 14.0 | Quantity: 1
+Wed Nov 27 12:33:25 PST 2024
+Item removed: C
+Wed Nov 27 12:33:34 PST 2024
+Item added: C | Price: 25.0 | Quantity: 212
+Wed Nov 27 12:33:42 PST 2024
+Item added: D | Price: 1.23 | Quantity: 14
+Wed Nov 27 12:33:50 PST 2024
+Item removed: D
+Wed Nov 27 12:33:53 PST 2024
+Item removed: A
+Wed Nov 27 12:33:54 PST 2024
+Item removed: C
+PS G:\CPSC 210\Project\ProjectStarter>
+
