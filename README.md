@@ -43,4 +43,12 @@ Item removed: A
 Wed Nov 27 12:33:54 PST 2024
 Item removed: C
 PS G:\CPSC 210\Project\ProjectStarter>
+```
 
+## Phase 4: Task 3
+Some classes can be refactored and some methods can be extracted into new sub classes to maintain single responsibility and improve readibility.
+- Right now the InventoryManager class has too many responsibilities (eg. adding, removing, viewing and modifying items, etc.). 
+Therefore, each responsibility can be extracted into new classes that extend InventoryManager. For example, a sub class named ItemAdder could contain 
+the method for adding an item to the inventory. Similarly, there could be ItemRemover, ItemEditor, InventoryViewer, DataSaver and DataLoader classes 
+that only contain single responsibility. 
+- The ViewInventoryTab also holds mroe than one responsibility, such as displaying the inventory, removing items, highlighting low-stock items and saving/loading data. HighlightItems, RemoveItems, SaveData and LoadData classes can be extracted and added to the ui package to handle the corresponding functions.           
